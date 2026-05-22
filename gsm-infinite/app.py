@@ -5,6 +5,7 @@ import numpy as np
 import uuid
 from collections import defaultdict
 from scipy import integrate
+from metrics import calculate_auc
 
 # -----------------------------
 # 1. App Configuration
@@ -60,17 +61,6 @@ selected_length = st.sidebar.selectbox("Select Length", options=lengths, key="le
 
 # d. Subset Filters (if available)
 has_subset_info = 'template' in df.columns and 'mode' in df.columns
-
-# Function to calculate area under curve
-def calculate_auc(x, y):
-    """Calculate area under curve using trapezoidal rule and multiply by 100"""
-    if len(x) < 2:
-        return 0
-    # Sort by x values to ensure proper integration
-    sorted_pairs = sorted(zip(x, y), key=lambda pair: pair[0])
-    sorted_x, sorted_y = zip(*sorted_pairs)
-    auc = np.trapz(sorted_y, sorted_x) * 100
-    return auc
 
 if has_subset_info:
     # Get available templates and modes for the selected dataset/model/length
